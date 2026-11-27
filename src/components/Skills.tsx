@@ -141,6 +141,22 @@ export default function Skills() {
           </div>
         </article>
 
+        {/* Expo */}
+        <article className="group relative flex flex-col items-center transition duration-300 hover:-translate-y-1">
+          <div className="relative w-full max-w-[18rem] overflow-hidden rounded-[1.35rem]">
+            <img
+              src="/images/liquid-container.png"
+              alt=""
+              aria-hidden="true"
+              className="relative block h-auto w-full opacity-80"
+            />
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
+              <img src="/images/skills/expo-logo-liquid-glass.png" alt="Logo de Expo" className="size-11 object-contain transition-transform duration-300 group-hover:scale-110 sm:size-16" />
+              <p className="text-sm font-semibold tracking-wide text-slate-700 sm:text-lg">Expo</p>
+            </div>
+          </div>
+        </article>
+
         {/* Figma */}
         <article className="group relative flex flex-col items-center transition duration-300 hover:-translate-y-1">
           <div className="relative w-full max-w-[18rem] overflow-hidden rounded-[1.35rem]">
@@ -311,6 +327,22 @@ export default function Skills() {
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
               <img src="/images/skills/firebase-logo-liquid-glass.png" alt="Logo de Firebase" className="size-11 object-contain transition-transform duration-300 group-hover:scale-110 sm:size-16" />
               <p className="text-sm font-semibold tracking-wide text-slate-700 sm:text-lg">Firebase</p>
+            </div>
+          </div>
+        </article>
+
+        {/* Supabase */}
+        <article className="group relative flex flex-col items-center transition duration-300 hover:-translate-y-1">
+          <div className="relative w-full max-w-[18rem] overflow-hidden rounded-[1.35rem]">
+            <img
+              src="/images/liquid-container.png"
+              alt=""
+              aria-hidden="true"
+              className="relative block h-auto w-full opacity-80"
+            />
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
+              <img src="/images/skills/supabase-logo-liquid-glass.png" alt="Logo de Supabase" className="size-11 object-contain transition-transform duration-300 group-hover:scale-110 sm:size-16" />
+              <p className="text-sm font-semibold tracking-wide text-slate-700 sm:text-lg">Supabase</p>
             </div>
           </div>
         </article>
