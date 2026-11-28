@@ -17,6 +17,11 @@ const projects = [
         technologies: ["React", "TypeScript", "Tailwind CSS", "Node.js", "Next.js"],
         url: "https://pillreminder-six.vercel.app/",
     },
+    {
+        name: "FitTrack",
+        image: "/images/FitTrack-logo-text-bottom.png",
+        technologies: ["Expo", "React Native", "JavaScript"],
+    },
 ];
 
 export default function Projects() {
