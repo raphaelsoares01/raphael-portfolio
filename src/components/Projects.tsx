@@ -10,17 +10,20 @@ const projects = [
         name: "PillReminder",
         image: "/images/pillreminder-project-image.png",
         technologies: ["Flutter", "Dart", "Firebase"],
+        hoverColor: "#2563eb",
     },
     {
         name: "PillReminder Website",
         image: "/images/pillreminder-website-project-image.png",
         technologies: ["React", "TypeScript", "Tailwind CSS", "Node.js", "Next.js"],
         url: "https://pillreminder-six.vercel.app/",
+        hoverColor: "#2563eb",
     },
     {
         name: "FitTrack",
         image: "/images/FitTrack-logo-text-bottom.png",
         technologies: ["Expo", "React Native", "JavaScript"],
+        hoverColor: "#F8F24C",
     },
 ];
 
@@ -84,7 +87,8 @@ export default function Projects() {
                                                 </h2>
                                                 <motion.h2
                                                     aria-hidden="true"
-                                                    className="absolute inset-0 font-space text-3xl font-bold tracking-tight text-primary sm:text-6xl"
+                                                    className="absolute inset-0 font-space text-3xl font-bold tracking-tight sm:text-6xl"
+                                                    style={{ color: project.hoverColor }}
                                                     initial={{ clipPath: "inset(0 100% 0 0)" }}
                                                     animate={{
                                                         clipPath: isActive
@@ -104,7 +108,8 @@ export default function Projects() {
                                                     {technologyIndex > 0 && (
                                                         <span
                                                             aria-hidden="true"
-                                                            className="size-1.5 rounded-full bg-primary"
+                                                            className="size-1.5 rounded-full"
+                                                            style={{ backgroundColor: project.hoverColor }}
                                                         />
                                                     )}
                                                     {technology}

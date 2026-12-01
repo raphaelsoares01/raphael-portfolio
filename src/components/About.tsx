@@ -1,14 +1,27 @@
 "use client";
 
 import { motion } from "motion/react";
+import { useEffect, useState } from "react";
 import { useSitePreferences } from "@/app/SitePreferences";
 
 export default function About() {
   const { language } = useSitePreferences();
   const isPortuguese = language === "pt";
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mobileQuery = window.matchMedia("(max-width: 639px)");
+    const updateIsMobile = () => setIsMobile(mobileQuery.matches);
+
+    updateIsMobile();
+    mobileQuery.addEventListener("change", updateIsMobile);
+
+    return () => mobileQuery.removeEventListener("change", updateIsMobile);
+  }, []);
+
   return (
-    <section id="about" className="flex min-h-screen items-center justify-center px-6 py-24 sm:px-10">
-      <div className="grid w-full max-w-6xl items-center gap-12 md:grid-cols-[minmax(220px,0.8fr)_1.2fr] md:gap-20">
+    <section id="about" className="flex min-h-screen items-center justify-center px-6 py-24 sm:px-10 max-sm:min-h-0 max-sm:items-start max-sm:py-12">
+      <div className="grid w-full max-w-6xl items-center gap-12 max-sm:gap-8 md:grid-cols-[minmax(220px,0.8fr)_1.2fr] md:gap-20">
         <div className="relative -mx-6 w-[calc(100%+3rem)] sm:-mx-10 sm:w-[calc(100%+5rem)] md:left-[min(calc((72rem_-_100vw)/2),_-2.5rem)] md:mx-0 md:w-[min(40vw,30rem)] lg:w-[min(48vw,36rem)] 2xl:w-[min(72vw,52rem)]">
           <img
             src={isPortuguese ? "/images/aboutme-picture-ptbr.png" : "/images/aboutme-picture.png"}
@@ -25,8 +38,8 @@ export default function About() {
           className="max-w-2xl"
           initial={{ opacity: 0, y: 48 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.25 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
+          viewport={{ once: false, amount: isMobile ? 0.08 : 0.25 }}
+          transition={{ duration: isMobile ? 0.45 : 0.7, ease: "easeOut" }}
         >
           <div className="mb-5 flex items-center gap-5 text-xs font-bold uppercase tracking-[0.3em] text-primary sm:text-sm">
             <span>{isPortuguese ? "Sobre mim" : "About me"}</span>

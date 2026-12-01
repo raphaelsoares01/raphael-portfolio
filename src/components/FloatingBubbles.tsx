@@ -68,7 +68,6 @@ export default function FloatingBubbles() {
       return;
     }
 
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let bubbleScale = getBubbleScale(window.innerWidth);
 
     const measureField = () => {
@@ -191,7 +190,7 @@ export default function FloatingBubbles() {
     measureField();
     const resizeObserver = new ResizeObserver(measureField);
     resizeObserver.observe(field);
-    if (bubblesEnabled && !prefersReducedMotion) {
+    if (bubblesEnabled) {
       animationFrameRef.current = window.requestAnimationFrame(animate);
     }
 

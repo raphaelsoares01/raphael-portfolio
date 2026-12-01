@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSitePreferences } from "@/app/SitePreferences";
 
 export default function Hero() {
   const { language, setLanguage, bubblesEnabled, setBubblesEnabled } = useSitePreferences();
   const isPortuguese = language === "pt";
   const [isAtHeroTop, setIsAtHeroTop] = useState(true);
+  const [isTitleOpen, setIsTitleOpen] = useState(false);
+  const titleTimeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
     const updateHeroTopState = () => setIsAtHeroTop(window.scrollY < 32);
@@ -17,8 +19,28 @@ export default function Hero() {
     return () => window.removeEventListener("scroll", updateHeroTopState);
   }, []);
 
+  useEffect(() => {
+    return () => {
+      if (titleTimeoutRef.current !== null) {
+        window.clearTimeout(titleTimeoutRef.current);
+      }
+    };
+  }, []);
+
+  const openTitleTemporarily = () => {
+    if (titleTimeoutRef.current !== null) {
+      window.clearTimeout(titleTimeoutRef.current);
+    }
+
+    setIsTitleOpen(true);
+    titleTimeoutRef.current = window.setTimeout(() => {
+      setIsTitleOpen(false);
+      titleTimeoutRef.current = null;
+    }, 1500);
+  };
+
   return (
-    <section id="home" className="relative flex min-h-screen items-center justify-center overflow-hidden">
+    <section id="home" className="relative flex min-h-[85vh] items-center justify-center overflow-hidden sm:min-h-screen">
       <div className={`absolute left-3 top-20 z-40 flex flex-col items-start gap-1 transition-[opacity,transform] duration-300 sm:left-12 sm:top-24 ${isAtHeroTop ? "pointer-events-auto opacity-100" : "pointer-events-none -translate-y-2 opacity-0"}`}>
         <div className="flex items-start gap-1 sm:gap-2">
         <div className="flex flex-col items-center gap-0">
@@ -61,14 +83,14 @@ export default function Hero() {
       <img
         src="/images/left-arrow.png"
         alt=""
-        className="absolute left-[-30vw] top-1/2 h-auto w-[106vw] max-w-[1050px] -translate-y-1/2 transition-transform duration-500 ease-out group-hover:-translate-x-30 sm:left-[-8vw] sm:w-[80vw] sm:scale-[1.5]"
+        className={`absolute left-[-30vw] top-1/2 h-auto w-[106vw] max-w-[1050px] -translate-y-1/2 transition-transform duration-500 ease-out sm:group-hover:-translate-x-30 sm:left-[-8vw] sm:w-[80vw] sm:scale-[1.5] ${isTitleOpen ? "max-sm:-translate-x-[80px]" : ""}`}
       />
 
       {/* > */}
       <img
         src="/images/right-arrow.png"
         alt=""
-        className="absolute right-[-30vw] top-1/2 h-auto w-[106vw] max-w-[1050px] -translate-y-1/2 transition-transform duration-500 ease-out group-hover:translate-x-30 sm:right-[-8vw] sm:w-[80vw] sm:scale-[1.5]"
+        className={`absolute right-[-30vw] top-1/2 h-auto w-[106vw] max-w-[1050px] -translate-y-1/2 transition-transform duration-500 ease-out sm:group-hover:translate-x-30 sm:right-[-8vw] sm:w-[80vw] sm:scale-[1.5] ${isTitleOpen ? "max-sm:translate-x-[80px]" : ""}`}
       />
 
       {/* Keep the English title as the fixed layout reference for the images. */}
@@ -91,6 +113,13 @@ export default function Hero() {
         <h1 className="font-space whitespace-nowrap text-3xl font-semibold sm:text-6xl md:text-[130px]">
           {isPortuguese ? "SOFTWARE" : "ENGINEER"}
         </h1>
+        <button
+          type="button"
+          className="absolute inset-0 z-20 cursor-pointer sm:hidden"
+          onClick={openTitleTemporarily}
+          aria-pressed={isTitleOpen}
+          aria-label={isPortuguese ? "Abrir ou fechar as setas do título" : "Toggle the title arrows"}
+        />
       </div>
 
     </div>
