@@ -21,7 +21,7 @@ const projects = [
     },
     {
         name: "FitTrack",
-        image: "/images/FitTrack-logo-text-bottom.png",
+        image: "/images/FitTrackProjectLogo.png",
         technologies: ["Expo", "React Native", "JavaScript"],
         hoverColor: "#F8F24C",
     },
