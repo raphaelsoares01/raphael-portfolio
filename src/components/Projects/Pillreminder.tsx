@@ -12,39 +12,39 @@ type GalleryImage = {
 
 const mockupImages = [
     {
-        src: "/images/mockups/home-page.png",
+        src: "/images/pillreminder_mockups/home-page.png",
         alt: "PillReminder home screen",
     },
     {
-        src: "/images/mockups/profile-page.png",
+        src: "/images/pillreminder_mockups/profile-page.png",
         alt: "PillReminder profile screen",
     },
     {
-        src: "/images/mockups/timer-page.png",
+        src: "/images/pillreminder_mockups/timer-page.png",
         alt: "PillReminder reminders screen",
     },
     {
-        src: "/images/mockups/connect-device-page.png",
+        src: "/images/pillreminder_mockups/connect-device-page.png",
         alt: "PillReminder connect device screen",
     },
     {
-        src: "/images/mockups/confirm-connection-page.png",
+        src: "/images/pillreminder_mockups/confirm-connection-page.png",
         alt: "PillReminder connection confirmation screen",
     },
     {
-        src: "/images/mockups/already-connected-page.png",
+        src: "/images/pillreminder_mockups/already-connected-page.png",
         alt: "PillReminder connected device screen",
     },
     {
-        src: "/images/mockups/sign-in-page.png",
+        src: "/images/pillreminder_mockups/sign-in-page.png",
         alt: "PillReminder sign-in screen",
     },
     {
-        src: "/images/mockups/setup-page.png",
+        src: "/images/pillreminder_mockups/setup-page.png",
         alt: "PillReminder setup screen",
     },
     {
-        src: "/images/mockups/setup-page2.png",
+        src: "/images/pillreminder_mockups/setup-page2.png",
         alt: "PillReminder second setup screen",
     },
 ];
@@ -97,7 +97,7 @@ export default function Pillreminder() {
                             PillReminder
                         </h1>
                         <a
-                            href="https://github.com/raphaelsoares01"
+                            href="https://github.com/raphaelsoares01/pillreminder"
                             target="_blank"
                             rel="noreferrer"
                             className="group inline-flex h-12 items-center gap-3 rounded-full border border-white/80 bg-white/35 px-5 shadow-[0_10px_28px_rgba(65,149,244,0.1)] backdrop-blur-xl transition duration-300 hover:-translate-y-1"

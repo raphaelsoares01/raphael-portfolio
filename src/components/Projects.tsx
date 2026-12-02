@@ -10,6 +10,7 @@ const projects = [
         name: "PillReminder",
         image: "/images/pillreminder-project-image.png",
         technologies: ["Flutter", "Dart", "Firebase"],
+        route: "/projects/pillreminder",
         hoverColor: "#2563eb",
     },
     {
@@ -23,6 +24,7 @@ const projects = [
         name: "FitTrack",
         image: "/images/FitTrackProjectLogo.png",
         technologies: ["Expo", "React Native", "JavaScript"],
+        route: "/projects/fittrack",
         hoverColor: "#F8F24C",
     },
 ];
@@ -69,8 +71,8 @@ export default function Projects() {
                                         className="group w-full cursor-pointer text-left"
                                         onFocus={() => setActiveProject(index)}
                                         onClick={() => {
-                                            if (project.name === "PillReminder") {
-                                                router.push("/projects/pillreminder");
+                                            if (project.route) {
+                                                router.push(project.route);
                                             } else if (project.url) {
                                                 window.open(project.url, "_blank", "noopener,noreferrer");
                                             }
