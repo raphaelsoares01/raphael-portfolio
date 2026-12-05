@@ -27,6 +27,31 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  html {
+    background-color: var(--background);
+  }
+
+  body {
+    background-color: transparent;
+    background-image: none;
+    isolation: isolate;
+  }
+
+  body::before {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(246, 252, 252, 0.55), rgba(246, 252, 252, 0.55)),
+      url("/images/liquid-glass-background1.png");
+    background-position: center;
+    background-size: cover;
+    content: "";
+    pointer-events: none;
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }
