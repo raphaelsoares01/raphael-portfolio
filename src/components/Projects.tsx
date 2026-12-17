@@ -21,6 +21,13 @@ const projects = [
         hoverColor: "#2563eb",
     },
     {
+        name: "Synesis",
+        image: "/images/SynesisProjectLogo.png",
+        technologies: ["React", "TypeScript", "Tailwind CSS", "Node.js", "Next.js", "Supabase", "Three.js..."],
+        route: "/projects/synesis",
+        hoverColor: "#FF8074",
+    },
+    {
         name: "FitTrack",
         image: "/images/FitTrackProjectLogo.png",
         technologies: ["Expo", "React Native", "JavaScript"],
