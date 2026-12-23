@@ -24,7 +24,7 @@ const projects = [
         name: "Synesis",
         image: "/images/SynesisProjectLogo.png",
         technologies: ["React", "TypeScript", "Tailwind CSS", "Node.js", "Next.js", "Supabase", "Three.js..."],
-        route: "/projects/synesis",
+        url: "https://getsynesis.vercel.app/",
         hoverColor: "#FF8074",
     },
     {
@@ -80,7 +80,8 @@ export default function Projects() {
                                         onClick={() => {
                                             if (project.route) {
                                                 router.push(project.route);
-                                            } else if (project.url) {
+                                            }
+                                            if (project.url) {
                                                 window.open(project.url, "_blank", "noopener,noreferrer");
                                             }
                                         }}
