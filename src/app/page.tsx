@@ -1,3 +1,5 @@
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
 import Hero from "@/components/Hero";
 import Navbar from "@/components/Navbar";
 import About from "@/components/About";
@@ -9,6 +11,9 @@ import FloatingBubbles from "@/components/FloatingBubbles";
 import IntroVideo from "@/components/IntroVideo";
 
 export default function Home() {
+  const skillLogos = readdirSync(join(process.cwd(), "public/images/skills"))
+    .filter((file) => file.endsWith("-logo-liquid-glass.png"));
+
   return (
     <>
       {/* <IntroVideo />  favor nao remover isso */}
@@ -20,7 +25,7 @@ export default function Home() {
         <div className="relative z-10">
           <Hero />
           <About />
-          <Skills />
+          <Skills logos={skillLogos} />
           <Projects />
           <Certificates />
           <Contact />
